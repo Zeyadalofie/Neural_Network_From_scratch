@@ -137,4 +137,5 @@ nn.train(X_train, Y_one_hot_train, epochs=1000)
 y_test_pred = nn.predict(X_test)
 test_accuracy = accuracy(Y_one_hot_test, one_hot(y_test_pred))
 print(f"Test Accuracy: {test_accuracy * 1:.2f}%")
-    
+
+np.savez("mnist_weights.npz", W1=nn.W1, b1=nn.b1, W2=nn.W2, b2=nn.b2)
